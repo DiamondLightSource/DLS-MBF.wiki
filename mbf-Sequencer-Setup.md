@@ -1,6 +1,6 @@
 # Sequencer Setup
 
-
+![](images/sequencer.png)
 
 The sequencer has up to 7 programmable states which can be configured through this screen.  When the sequencer is triggered it starts at the state configured in `:SEQ:PC_S` and counts down; when state 1 completes the sequencer programme is complete, unless the super-sequencer is also in use.
 
@@ -22,21 +22,22 @@ Each sequencer state is controlled by the following PVs.
 | NCO Magnitude | `:SEQ:n:GAIN_DB_S, :SEQ:n:ENABLE_S` | This determines the gain of the swept NCO excitation in 6dB steps, with 0dB corresponding to full scale DAC excitation.  `:ENABLE_S` must be set to "On" for a signal to be generated. |
 | Bunch Bank | `:SEQ:n:BANK_S` | This determines which of the four available bunch configuration banks is selected during the operation of this state. |
 | Blanking | `:SEQ:n:BLANK_S` | If this is set to "Blanking" then the detector will be temporarily disabled during the blanking window and the dwell time will be extended. |
-| Data window | `:SEQ:n:ENWIN_S` | If this is set to "Windowed" then the detector data will be multiplied by the data window configured in <https://diamondlightsource.atlassian.net/wiki/spaces/DIAGTECHWEB/pages/852003/Detector+Window+Setup>. |
+| Data window | `:SEQ:n:ENWIN_S` | If this is set to "Windowed" then the detector data will be multiplied by the data window configured in [Detector Window Setup](mbf-Detector-Window-Setup). |
 | Tune PLL | `:SEQ:n:TUNE_PLL_S` | If this is set to "Follow" then the Tune PLL offset will be continuously added to the sweep NCO frequency.  This is designed to allow a swept tune to track dynamic changes in the tune. |
 | Data capture | `:SEQ:n:CAPTURE_S` | This determines whether the detector is active during this sequencer state. |
 
-The behaviour of the four fields `:START_FREQ_S` (), `:STEP_FREQ_S` (), `:END_FREQ_S` (), `:COUNT_S` () is a little unexpected at first and merits some explanation.  First of all, the three frequency fields , ,  are all limited by the 48-bit resolution of the NCO and are therefore updated with the true underlying value immediately after being written.  Secondly, the end frequency is always updated when any of these fields are modified so that the following equation always holds:
-e = s + N \\times \\delta
+The behaviour of the four fields `:START_FREQ_S` ($`s`$), `:STEP_FREQ_S` ($\delta$), `:END_FREQ_S` ($`e`$), `:COUNT_S` ($`N`$) is a little unexpected at first and merits some explanation.  First of all, the three frequency fields $`s`$, $\delta$, $`e`$ are all limited by the 48-bit resolution of the NCO and are therefore updated with the true underlying value immediately after being written.  Secondly, the end frequency is always updated when any of these fields are modified so that the following equation always holds:
 
-Thirdly, when the `:END_FREQ_S` is written to, the step  is updated: .  Finally, the range of valid values for each field is different:  is unsigned,  is signed,  is signed and unbounded.  This is summarised in the table below (here  is the number of bunches per machine revolution).
+$e = s + N \times \delta$
+
+Thirdly, when the `:END_FREQ_S` is written to, the step $\delta$ is updated: $\delta \leftarrow (e-s)/N$.  Finally, the range of valid values for each field is different: $`s`$ is unsigned, $\delta$ is signed, $`e`$ is signed and unbounded.  This is summarised in the table below (here $N_\text{turn}$ is the number of bunches per machine revolution).
 
 |  | PV | Range | Update |
 | --- | --- | --- | --- |
-|  | `:START_FREQ_S` |  |  |
-|  | `:STEP_FREQ_S` |  |  |
-|  | `:END_FREQ_S` | Unbounded |  |
-|  | `:COUNT_S` |  |  |
+| $`s`$ | `:START_FREQ_S` | 0 .. $N_\text{turn}$ | $e \leftarrow s + N \times \delta$ |
+| $\delta$ | `:STEP_FREQ_S` | $-\frac{1}{2} N_{\text{turn}}$ .. $\frac{1}{2} N_{\text{turn}}$ | $e \leftarrow s + N \times \delta$ |
+| $`e`$ | `:END_FREQ_S` | Unbounded | $\delta \leftarrow (e - s) / N$ |
+| $`N`$ | `:COUNT_S` | 1 .. 65536 | $e \leftarrow s + N \times \delta$ |
 
 ## Global Setup
 
@@ -54,4 +55,4 @@ The following PVs control the overall state of the sequencer and show basic info
 | Freq offset | `:SEQ:SUPER:OFFSET_S` | On this screen this field shows the super sequencer offset for super sequencer state zero. |
 | Steady state | `:SEQ:0:BANK_S` | This field determines which bunch configuration bank is active when the sequencer is idle. |
 
-The button "Super Seq" links to <https://diamondlightsource.atlassian.net/wiki/spaces/DIAGTECHWEB/pages/852005/Super+Sequencer+Setup>.
+The button "Super Seq" links to [Super Sequencer Setup](mbf-Super-Sequencer-Setup).

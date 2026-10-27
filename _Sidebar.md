@@ -1,10 +1,10 @@
-- [Home](Home)
+- [Home](home)
 
 
 - [Bringing up MBF](home-Bringing-up-MBF)
   - [Configuring the crate for PCIe x8](setup-Configuring-the-crate-for-PCIe-x8)
   - [Debian 9 installation](setup-Debian-9-installation)
-  - [Hardware preparation (detailed, with pictures)](setup-Hardware-preparation-(detailed,-with-pictures))
+  - [Hardware preparation (detailed, with pictures)](setup-Hardware-preparation-detailed)
   - [Setting up EDM](setup-Setting-up-EDM)
 
 - [Direct Memory Access API](home-Direct-Memory-Access-API)
@@ -25,7 +25,7 @@
   - [Fast Memory Capture](mbf-Fast-Memory-Capture)
   - [MBF Overview](mbf-MBF-Overview)
   - [MBF System View](mbf-MBF-System-View)
-  - [Min Max Sum](mbf-Min-Max-Sum)
+  - [Min/Max/Sum](mbf-Min-Max-Sum)
   - [Sequencer and Bunch Control](mbf-Sequencer-and-Bunch-Control)
   - [Sequencer Setup](mbf-Sequencer-Setup)
   - [Super Sequencer Setup](mbf-Super-Sequencer-Setup)
@@ -51,11 +51,11 @@
 - [Published MBF and TMBF Talks and Papers](home-Published-MBF-and-TMBF-Talks-and-Papers)
 
 
-- [Help Pages for Multi Bunch Feedback (version 1.3)](home-Help-Pages-for-Multi-Bunch-Feedback-(version-1.3))
-  - [ADC Setup (version 1.3)](mbf13-ADC-Setup-(version-1.3))
-  - [Bunch Bank Control (Version 1.3)](mbf13-Bunch-Bank-Control-(Version-1.3))
-  - [DAC Setup (Version 1.3)](mbf13-DAC-Setup-(Version-1.3))
-  - [Fast Memory Capture (version 1.3)](mbf13-Fast-Memory-Capture-(version-1.3))
-  - [Sequencer and Bunch Control (version 1.3)](mbf13-Sequencer-and-Bunch-Control-(version-1.3))
+- [Help Pages for Multi Bunch Feedback (version 1.3)](home-Help-Pages-for-Multi-Bunch-Feedback-version-1.3)
+  - [ADC Setup (version 1.3)](mbf13-ADC-Setup)
+  - [Bunch Bank Control (Version 1.3)](mbf13-Bunch-Bank-Control)
+  - [DAC Setup (Version 1.3)](mbf13-DAC-Setup)
+  - [Fast Memory Capture (version 1.3)](mbf13-Fast-Memory-Capture)
+  - [Sequencer and Bunch Control (version 1.3)](mbf13-Sequencer-and-Bunch-Control)
 
 - [Guide to MBF Signal Processing](home-Guide-to-MBF-Signal-Processing)

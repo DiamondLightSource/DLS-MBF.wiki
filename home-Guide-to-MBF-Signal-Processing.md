@@ -6,8 +6,7 @@ This page presents an introduction to some of the detailed signal processing sta
 
 The figure below shows the main processing block and how the data capture choices can be routed.
 
-
-  
+![](images/acquisition.png)
 
 Five data capture destinations are show here:
 
@@ -20,13 +19,15 @@ Five data capture destinations are show here:
 
 The figure below sketches the gathering of the five possible output sources into the DAC output.
 
+![](images/dac_out_mux.png)
 
-Each output source is scaled in two stages: there is a fixed scale (and output enable, not shown here), which applies equally to all bunches, together with a separate scaling factor for each bunch together with a final output enable flag.  For the four NCOs the "fixed" output scale is a number in the range 0 to 1, for the feedback FIR signal the scaling is a number in the range 27 to 2-7 (+42dB to -42dB).
+Each output source is scaled in two stages: there is a fixed scale (and output enable, not shown here), which applies equally to all bunches, together with a separate scaling factor for each bunch together with a final output enable flag.  For the four NCOs the "fixed" output scale is a number in the range 0 to 1, for the feedback FIR signal the scaling is a number in the range 2<sup>7</sup> to 2<sup>-7</sup> (+42dB to -42dB).
 
-For all five sources the bunch by bunch scaling is a number in the range -8 to +8 (so feedback and NCO drive can be reversed for selected bunches if requred) with a resolution of 2-14 (so +18dB to around -80dB).  Note that if the overall gain for an NCO output is more than 0dB the output will inevitably overflow.
+For all five sources the bunch by bunch scaling is a number in the range -8 to +8 (so feedback and NCO drive can be reversed for selected bunches if requred) with a resolution of 2<sup>-14</sup> (so +18dB to around -80dB).  Note that if the overall gain for an NCO output is more than 0dB the output will inevitably overflow.
 
 # Overflow Detection
 
+![](images/overflows.png)
 
 This figure shows the processing stages together with the overflow detection events at each stage.
 

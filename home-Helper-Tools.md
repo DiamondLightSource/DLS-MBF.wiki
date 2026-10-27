@@ -76,11 +76,11 @@ This is a wrapper script for running other helper scripts in a temporary xterm t
 
 ### `epics/opi/scripts/mbf-help`
 
-This script launches Firefox to view the appropriate help page when the help button  on a GUI screen is pressed.
+This script launches Firefox to view the appropriate help page when the help button ![](images/help.png) on a GUI screen is pressed.
 
 ### `sites/DLS/scripts/mbf-setup-tune`
 
-This script is Diamond specific, and is called in response to each of the "Tune" setup buttons at the bottom of the <https://diamondlightsource.atlassian.net/wiki/spaces/DIAGTECHWEB/pages/852011/MBF+Overview> page (as configured at Diamond).
+This script is Diamond specific, and is called in response to each of the "Tune" setup buttons at the bottom of the [MBF Overview](mbf-MBF-Overview) page (as configured at Diamond).
 
 ```text
 usage: mbf-setup-tune [-h] [-c CONFIG] [-d] [-m RING_MODE] [-t TUNE] [-n]
@@ -212,4 +212,4 @@ VCO1 D = 6
 (R2 =  53, N2 = 1589 = 7 *  227), offset =  -7.1%
 ```
 
-Searches through possible settings for clock PLL divisors to meet the given target frequency (in MHz).  Returns a list of possible VCOs and a list of possible divisors in descending order of offset.  The offset percentage indicates how far the target frequency is from the tunable centre frequency as a percentage of the full tunable range (±10-4).
+Searches through possible settings for clock PLL divisors to meet the given target frequency (in MHz).  Returns a list of possible VCOs and a list of possible divisors in descending order of offset.  The offset percentage indicates how far the target frequency is from the tunable centre frequency as a percentage of the full tunable range (±10<sup>-4</sup>).
